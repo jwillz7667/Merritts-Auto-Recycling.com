@@ -1,12 +1,21 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import LegacyPageView from '@/components/LegacyPageView.astro';
+import ServiceAreaMap from '@/components/ServiceAreaMap.astro';
+import serviceMap from '@/data/service-map.json';
 import { business } from '@/data/site';
 import { placemarks } from '@/data/legacy';
 export const getStaticPaths = (() => placemarks.map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
 const { page } = Astro.props;
 const place = page.name.replace(/, MN$/, '');
 const heading = page.slug === 'minnesota' ? 'Cash for Junk Cars in Minnesota' : `Cash for Junk Cars in ${page.name}`;
+const point = serviceMap.cities.find((city) => city.slug === page.slug);
+const toRad = (degrees: number) => (degrees * Math.PI) / 180;
+const miles = point ? Math.round(3958.8 * 2 * Math.asin(Math.sqrt(Math.sin(toRad(point.lat - 45.0761) / 2) ** 2 + Math.cos(toRad(45.0761)) * Math.cos(toRad(point.lat)) * Math.sin(toRad(point.lng + 93.3327) / 2) ** 2))) : undefined;
+const caption = point ? (page.slug === 'brooklyn-center-mn' ? 'Our yard is right here in Brooklyn Center.' : `${place} is about ${miles} miles from our Brooklyn Center yard (straight-line distance).`) : page.slug === 'minnesota' ? 'Our core pickup area, centered on our Brooklyn Center yard.' : `${place} is part of our core pickup area.`;
 const schema = { '@type': 'Service', '@id': `${business.siteUrl}${page.path}#service`, name: heading, serviceType: 'Junk car buying and free tow-away', description: page.description, url: `${business.siteUrl}${page.path}`, provider: { '@id': `${business.siteUrl}/#business` }, areaServed: { '@type': /County|Minnesota$/.test(place) ? 'AdministrativeArea' : 'City', name: place === 'Minnesota' ? 'Minnesota' : `${place}, Minnesota` } };
 ---
-<LegacyPageView page={page} heading={heading} eyebrow={`${page.name} junk car buyer`} crumbs={[{ label: 'Home', href: '/' }, { label: 'Service area', href: '/#service-area' }, { label: page.name }]} schema={schema} ctaTitle={`Sell your junk car in ${place} today`} />
+<LegacyPageView page={page} heading={heading} eyebrow={`${page.name} junk car buyer`} crumbs={[{ label: 'Home', href: '/' }, { label: 'Service area', href: '/#service-area' }, { label: page.name }]} schema={schema} ctaTitle={`Sell your junk car in ${place} today`}>
+  <section class="map-section" aria-labelledby="map-heading"><h2 id="map-heading">{page.slug === 'minnesota' ? 'Our service area' : `${place} in our service area`}</h2><ServiceAreaMap highlight={page.slug} caption={caption} /></section>
+</LegacyPageView>
+<style>.map-section { max-width: 56rem; margin-top: 3rem; }</style>
