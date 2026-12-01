@@ -3,8 +3,10 @@ import type { GetStaticPaths } from 'astro';
 import LegacyPageView from '@/components/LegacyPageView.astro';
 import { business } from '@/data/site';
 import { blogPosts } from '@/data/legacy';
+import { blogImages } from '@/data/site-images';
 export const getStaticPaths = (() => blogPosts.map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
 const { page } = Astro.props;
-const schema = { '@type': 'BlogPosting', '@id': `${business.siteUrl}${page.path}#article`, headline: page.heading, description: page.description, url: `${business.siteUrl}${page.path}`, datePublished: page.datePublished || undefined, dateModified: page.dateModified || page.datePublished || undefined, author: { '@type': 'Person', name: business.founder }, publisher: { '@id': `${business.siteUrl}/#business` }, mainEntityOfPage: `${business.siteUrl}${page.path}`, image: `${business.siteUrl}/images/legacy/merritts-tow-truck.jpg` };
+const image = blogImages[page.slug];
+const schema = { '@type': 'BlogPosting', '@id': `${business.siteUrl}${page.path}#article`, headline: page.heading, description: page.description, url: `${business.siteUrl}${page.path}`, datePublished: page.datePublished || undefined, dateModified: page.dateModified || page.datePublished || undefined, author: { '@type': 'Person', name: business.founder }, publisher: { '@id': `${business.siteUrl}/#business` }, mainEntityOfPage: `${business.siteUrl}${page.path}`, image: `${business.siteUrl}/images/site/${image ?? 'og-share'}.jpg` };
 ---
-<LegacyPageView page={page} heading={page.heading} eyebrow="Merritt’s junk car blog" crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: page.heading }]} schema={schema} />
+<LegacyPageView page={page} heading={page.heading} eyebrow="Merritt’s junk car blog" crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: page.heading }]} schema={schema} image={image} />

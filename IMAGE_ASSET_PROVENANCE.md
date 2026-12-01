@@ -2,7 +2,7 @@
 
 ## Governing rule
 
-The rebuild may use image content from the old Merritt's Auto Recycling site and no other source. No generated image, web-search image, new stock image, or unrelated library image is included.
+Images come from two sources: photographs retained from the old Merritt's Auto Recycling site (`/images/legacy/`), and owner-supplied illustrative images added December 1, 2026 (`/images/site/`). No web-search, stock or unrelated library image is included.
 
 ## Selected files
 
@@ -51,3 +51,21 @@ These smaller encodings come only from the approved 1600 × 1070 `merritts-tow-t
 | `/images/legacy/merritts-tow-truck-640.webp` | 8bb4967f0c5665d6666b6d65cdc4d0166f09978c0f0f5f5978fe07c427a2b918 | 59696 |
 | `/images/legacy/merritts-tow-truck-960.avif` | 19b29bbd077bdb1c34603ca79d1e0df93f1fa2f21bb9d78fc805a32d80950c9c | 83982 |
 | `/images/legacy/merritts-tow-truck-960.webp` | 3c6b135199c511cf63c8e64e0f2adfa6a1e0ca276100c2c6f34e118bcbd4c68f | 120530 |
+
+
+## Owner-supplied illustrative images — December 1, 2026
+
+The owner supplied 23 AI-generated illustrative images, made from the prompts in `IMAGE_PROMPTS.md`. They show generic scenes (an older car in a driveway, a navy rollback tow truck, recycling yards, paperwork). They are illustrations, not photographs of real Merritt's jobs or customers. They contain no readable text, logos, license plates or faces.
+
+`scripts/optimize-site-images.mjs` produced the files in `/images/site/`: AVIF and WebP at 640 px, 960 px and full width, plus JPEG at 960 px and full width. Alt text and placement are defined in `src/data/site-images.ts`.
+
+| Images | Where they appear |
+| --- | --- |
+| `home-payday`, `home-junkyard` | Homepage "Make a Bad Day a Payday" and junkyard sections |
+| `step-1-call` … `step-4-cash` | "How Auto Recycling Works" steps (homepage and city pages) |
+| `city-1` … `city-4` | City page banners, rotating |
+| `blog-*` (10) | One banner per blog article, also used as its article image in structured data |
+| `faq-banner`, `quote-banner` | FAQ, quote and contact pages |
+| `og-share` | Default social sharing image |
+
+Do not present these images as photographs of a specific Merritt's job, customer, vehicle or location. Use real photographs for Brad, the yard, testimonials and anything else that claims to show Merritt's itself.

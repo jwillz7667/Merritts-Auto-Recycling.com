@@ -7,7 +7,7 @@ import { legacyPage } from '@/data/legacy';
 const page = legacyPage('/contact');
 const schema = { '@type': 'ContactPage', '@id': `${business.siteUrl}/contact#webpage`, url: `${business.siteUrl}/contact`, name: "Contact Merritt's Auto Recycling", about: { '@id': `${business.siteUrl}/#business` } };
 ---
-<LegacyPageView page={page} heading="Contact Merritt’s Auto Recycling" eyebrow="Call, text, or send your vehicle details" schema={schema}>
+<LegacyPageView page={page} heading="Contact Merritt’s Auto Recycling" eyebrow="Call, text, or send your vehicle details" schema={schema} image="quote-banner">
   <div class="contact-grid">
     <aside class="flow" aria-labelledby="contact-details-heading">
       <h2 id="contact-details-heading">Reach Brad directly</h2>

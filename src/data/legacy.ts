@@ -1,9 +1,16 @@
 // Pre-August 2026 pages restored at their original URLs (source: commit 94010ccf).
 // Text comes from the old HTML; scripts/ cleanup removed self-made ratings, "Rated #1" and "top dollar".
 import pages from './legacy-pages.json' with { type: 'json' };
+import { pictureHtml, type SiteImageName } from './site-images';
 
 export type LegacyPage = { path: string; title: string; description: string; datePublished: string; dateModified: string; html: string };
-export const legacyPages = pages as LegacyPage[];
+const stepImages: SiteImageName[] = ['step-1-call', 'step-2-quote', 'step-3-pickup', 'step-4-cash'];
+// Give each "How Auto Recycling Works" step its photo.
+const withStepImages = (html: string) => html.replace(/<ol class="legacy-steps">(.*?)<\/ol>/, (_, items: string) => {
+  const steps = [...items.matchAll(/<li>(.*?)<\/li>/g)].map((match, index) => `<li>${stepImages[index] ? pictureHtml(stepImages[index]!, '(min-width: 48rem) 12rem, 50vw') : ''}<span>${match[1]}</span></li>`);
+  return `<ol class="legacy-steps">${steps.join('')}</ol>`;
+});
+export const legacyPages = (pages as LegacyPage[]).map((page) => ({ ...page, html: withStepImages(page.html) }));
 const byPath = new Map(legacyPages.map((page) => [page.path, page]));
 export const legacyPage = (path: string): LegacyPage => {
   const page = byPath.get(path);

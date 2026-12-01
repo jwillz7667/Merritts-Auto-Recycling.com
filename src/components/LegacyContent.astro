@@ -17,9 +17,12 @@ const { html, wide = false } = Astro.props;
   .legacy-prose :global(table) { width: 100%; border-collapse: collapse; margin-top: 1rem; display: block; overflow-x: auto; }
   .legacy-prose :global(th), .legacy-prose :global(td) { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
   .legacy-prose :global(blockquote) { border-left: 4px solid var(--orange-dark); margin: 1.25rem 0 0; padding: 0.25rem 0 0.25rem 1rem; }
-  .legacy-prose :global(.legacy-steps) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; counter-reset: step; }
-  .legacy-prose :global(.legacy-steps li) { counter-increment: step; margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; }
-  .legacy-prose :global(.legacy-steps li::before) { content: counter(step); display: block; color: var(--orange-dark); font-size: 1.5rem; font-weight: 800; }
+  .legacy-prose :global(.legacy-steps) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; counter-reset: step; max-width: 56rem; }
+  .legacy-prose :global(.legacy-steps li) { position: relative; counter-increment: step; display: flex; flex-direction: column; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-weight: 700; }
+  .legacy-prose :global(.legacy-steps picture), .legacy-prose :global(.legacy-steps img) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .legacy-prose :global(.legacy-steps span) { padding: 0.75rem 0.9rem 0.9rem; }
+  .legacy-prose :global(.legacy-steps li::before) { content: counter(step); position: absolute; top: 0.6rem; left: 0.6rem; z-index: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--orange-dark); color: #fff; font-size: 1rem; font-weight: 800; }
+  @media (max-width: 40rem) { .legacy-prose :global(.legacy-steps) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .legacy-prose :global(h2) { font-size: clamp(1.75rem, 3vw, 2.4rem); }
   .legacy-prose :global(.city-list) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.5rem; }
   @media (max-width: 40rem) { .legacy-prose :global(.city-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .legacy-prose :global(.city-list a) { font-size: 0.92rem; padding: 0.5rem 0.7rem; } }

@@ -1,0 +1,13 @@
+---
+import Picture from '@/components/Picture.astro';
+import { imageSources, siteImages, type SiteImageName } from '@/data/site-images';
+interface Props { name: SiteImageName; sizes?: string; loading?: 'eager' | 'lazy'; class?: string }
+const { name, sizes = '(min-width: 64rem) 48rem, 100vw', loading = 'lazy', class: className } = Astro.props;
+const { width, height, alt } = siteImages[name];
+const sources = imageSources(name);
+---
+<Picture class:list={['site-image', className]} src={sources.src} avif={sources.src} webp={sources.src} avifSrcset={sources.avifSrcset} webpSrcset={sources.webpSrcset} sizes={sizes} alt={alt} width={width} height={height} loading={loading} />
+<style>
+  :global(.site-image) { display: block; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  :global(.site-image img) { width: 100%; height: auto; }
+</style>
