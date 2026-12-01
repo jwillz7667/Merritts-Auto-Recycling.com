@@ -79,7 +79,7 @@ test('the restored offer page sends vehicle details through the protected contac
     expect(route.request().headers()['idempotency-key']).toBeTruthy();
     await route.fulfill({ status: 200, json: { ok: true } });
   });
-  await page.goto('/get-a-quote');
+  await page.goto('/quote-calculator');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get a cash offer for your junk car');
   await expect(page.locator('form')).toHaveAttribute('action', '/api/contact');
   await fillInquiry(page);

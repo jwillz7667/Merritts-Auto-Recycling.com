@@ -21,7 +21,7 @@ describe('migration-aware Search Console comparison', () => {
   it('combines hosts and historical aliases into one destination without losing its prior clicks', () => {
     const report = run();
     expect(report.pages).toHaveLength(1);
-    expect(report.pages[0]).toMatchObject({ destination: 'https://merritts-auto-recycling.com/service-areas/maple-grove', before: { clicks: 10, impressions: 120 }, after: { clicks: 9, impressions: 90 }, clickDelta: -1 });
+    expect(report.pages[0]).toMatchObject({ destination: 'https://merritts-auto-recycling.com/placemarks/maple-grove-mn', before: { clicks: 10, impressions: 120 }, after: { clicks: 9, impressions: 90 }, clickDelta: -1 });
     expect(report.pages[0].before.position).toBeCloseTo(4.333333);
     expect(report.pages[0].aliasesSeen).toHaveLength(2);
   });
@@ -40,8 +40,9 @@ describe('migration-aware Search Console comparison', () => {
   });
 
   it('maps article and quote aliases but rejects an external host or disguised credential URL', () => {
-    expect(destinationFor('https://www.merritts-auto-recycling.com/blog/minnesota-junk-car-title-requirements.html')).toBe('https://merritts-auto-recycling.com/guides/minnesota-junk-car-documents');
-    expect(destinationFor('https://merritts-auto-recycling.com/quote-calculator?source=old')).toBe('https://merritts-auto-recycling.com/get-a-quote');
+    expect(destinationFor('https://www.merritts-auto-recycling.com/blog/minnesota-junk-car-title-requirements.html')).toBe('https://merritts-auto-recycling.com/blog/minnesota-junk-car-title-requirements');
+    expect(destinationFor('https://merritts-auto-recycling.com/guides/minnesota-junk-car-documents')).toBe('https://merritts-auto-recycling.com/blog/minnesota-junk-car-title-requirements');
+    expect(destinationFor('https://merritts-auto-recycling.com/get-a-quote?source=new')).toBe('https://merritts-auto-recycling.com/quote-calculator');
     expect(() => destinationFor('https://example.com/')).toThrow(/outside/);
     const credentialUrl = new URL('https://merritts-auto-recycling.com/');
     credentialUrl.username = 'synthetic-test-user';

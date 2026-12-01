@@ -11,7 +11,7 @@ export function track(event: string, details: Record<string, unknown> = {}): voi
   // makes a long rejected path (such as a .html alias) backtrack exponentially
   // and can freeze the page before navigation finishes.
   const pagePath = /^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/.test(pathname) ? pathname : '/unknown';
-  const pageGroup = pagePath.startsWith('/service-areas/') ? 'city' : pagePath.startsWith('/service-regions/') ? 'region' : pagePath.startsWith('/guides/') ? 'guide' : pagePath === '/' ? 'home' : 'other';
+  const pageGroup = pagePath.startsWith('/placemarks/') ? 'city' : pagePath.startsWith('/blog/') ? 'guide' : pagePath === '/' ? 'home' : 'other';
   const payload: Record<string, unknown> = { event, page_path: pagePath, page_group: pageGroup };
   if (details.form_type === 'contact') payload.form_type = 'contact';
   if (typeof details.cta_location === 'string' && placements.has(details.cta_location)) payload.cta_location = details.cta_location;

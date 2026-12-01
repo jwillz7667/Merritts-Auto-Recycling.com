@@ -1,0 +1,6 @@
+---
+import LegacyPageView from '@/components/LegacyPageView.astro';
+import { legacyPage, headingFromTitle } from '@/data/legacy';
+const page = legacyPage('/about-brad');
+---
+<LegacyPageView page={page} heading={headingFromTitle(page).split(' — ')[0]!} eyebrow="Merritt’s Auto Recycling since 1988" />

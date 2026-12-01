@@ -1,7 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { publishedRoutes, homeSeo } from '../../src/data/site';
-import { guides } from '../../src/data/guides';
 
 async function expectNoOverflow(page: Page, label: string): Promise<void> {
   const measurements = await page.evaluate(() => {
@@ -54,7 +53,7 @@ test('mobile hero loads a smaller encoding of the approved photograph', async ({
 });
 
 test('service and location landing pages retain prominent call and text actions', async ({ page }) => {
-  for (const route of ['/cash-for-junk-cars', '/junk-car-removal', '/auto-recycling', '/junk-car-towing', '/get-a-quote', '/service-areas', '/service-regions', '/service-areas/ramsey', '/service-regions/sherburne-county', '/contact']) {
+  for (const route of ['/quote-calculator', '/faq', '/about-brad', '/testimonials', '/blog', '/blog/minnesota-junk-car-title-requirements', '/placemarks/ramsey-mn', '/placemarks/sherburne-county-mn', '/contact']) {
     await page.goto(route);
     const hero = page.locator('.page-hero');
     await expect(hero.getByRole('link', { name: /Call 763-533-2775/ })).toHaveAttribute('href', 'tel:+1-763-533-2775');
@@ -88,7 +87,7 @@ test('mobile navigation and sticky contact actions work', async ({ page }) => {
 
 test('every published page has a successful response and a self canonical', async ({ page }) => {
   test.setTimeout(180000);
-  for (const route of [...publishedRoutes, ...guides.map((guide) => `/guides/${guide.slug}`)]) {
+  for (const route of publishedRoutes) {
     const response = await page.goto(route);
     expect(response?.status(), route).toBe(200);
     await expect(page.locator('h1'), route).toHaveCount(1);
@@ -111,27 +110,20 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 1000
   test(`key restored destinations are accessible at ${viewport.width}px`, async ({ page }, testInfo) => {
     test.setTimeout(180000);
     await page.setViewportSize(viewport);
-    for (const route of ['/', '/contact', '/get-a-quote', '/service-areas', '/service-areas/maple-grove', '/service-areas/st-paul', '/service-areas/buffalo', '/service-areas/princeton', '/service-areas/ramsey', '/service-areas/white-bear-lake', '/service-areas/st-cloud', '/service-regions/sherburne-county', '/guides/minnesota-license-plates-before-junking', '/guides/minneapolis-junk-car-removal-costs-and-pickup', '/guides/cash-for-junkers-mn-vs-merritts']) {
+    for (const route of ['/', '/contact', '/quote-calculator', '/faq', '/testimonials', '/about-brad', '/placemarks/maple-grove-mn', '/placemarks/minneapolis-mn', '/placemarks/minnesota', '/blog', '/blog/scrap-value-by-weight-minnesota-guide']) {
       await page.goto(route);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
       const blocking = results.violations.filter((item) => item.impact === 'serious' || item.impact === 'critical');
       expect(blocking, `${route}: ${JSON.stringify(blocking)}`).toEqual([]);
       await expectNoOverflow(page, route);
-      if (['/service-areas/maple-grove', '/service-areas/st-paul', '/service-areas/buffalo', '/service-areas/princeton'].includes(route)) {
-        const evidence = page.getByRole('region', { name: 'A Brooklyn Center business serving vehicle owners since 1988' });
-        await expect(evidence.getByRole('img', { name: "Merritt's branded tow truck" })).toBeVisible();
-        await expect(evidence.locator('blockquote')).toHaveAttribute('cite', /^https:\/\/www\.google\.com\/maps\/reviews\/data=/);
-        await expect(page.getByRole('link', { name: /Request an offer for your .+ vehicle online/ })).toHaveAttribute('href', '/get-a-quote');
-        await evidence.screenshot({ path: testInfo.outputPath(`${route.split('/').at(-1)}-evidence-${viewport.width}.png`) });
-      }
-      if (route === '/' || route === '/service-areas/ramsey') await page.screenshot({ path: testInfo.outputPath(`${route === '/' ? 'home' : 'ramsey'}-${viewport.width}.png`), fullPage: true });
+      if (route === '/' || route === '/placemarks/maple-grove-mn') await page.screenshot({ path: testInfo.outputPath(`${route === '/' ? 'home' : 'maple-grove'}-${viewport.width}.png`), fullPage: true });
       if (route === '/') await page.locator('#google-reviews').screenshot({ path: testInfo.outputPath(`google-reviews-${viewport.width}.png`) });
     }
   });
 }
 
 test('unknown current and legacy routes remain real 404 responses', async ({ page }) => {
-  for (const route of ['/this-page-does-not-exist', '/placemarks/never-existed-mn', '/service-areas/a-very-long-unknown-city-name.html']) {
+  for (const route of ['/this-page-does-not-exist', '/placemarks/never-existed-mn', '/placemarks/a-very-long-unknown-city-name.html']) {
     const response = await page.goto(route);
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('That page is not here.');
@@ -146,7 +138,7 @@ test('unknown current and legacy routes remain real 404 responses', async ({ pag
 for (const viewport of [{ width: 320, height: 720 }, { width: 768, height: 1024 }]) {
   test(`contact paths remain usable at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    for (const route of ['/', '/contact', '/get-a-quote', '/service-areas', '/service-areas/white-bear-lake', '/service-areas/st-cloud', '/service-areas/ramsey', '/service-regions/sherburne-county', '/guides/minnesota-license-plates-before-junking']) {
+    for (const route of ['/', '/contact', '/quote-calculator', '/placemarks/st-cloud-mn', '/placemarks/ramsey-mn', '/blog/mn-license-plates-before-junking']) {
       await page.goto(route);
       await expectNoOverflow(page, route);
       const sticky = page.locator('.mobile-cta');

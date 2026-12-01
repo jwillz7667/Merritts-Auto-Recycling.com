@@ -3,8 +3,8 @@ import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import MobileCta from '@/components/MobileCta.astro';
 import Analytics from '@/components/Analytics.astro';
-import { areaServedSchema, business, serviceAreas } from '@/data/site';
-import { serviceRegions } from '@/data/service-regions';
+import { areaServedSchema, business } from '@/data/site';
+import { blogPosts, placemarks } from '@/data/legacy';
 import '@/styles/global.css';
 interface Props {
   title: string;
@@ -20,12 +20,10 @@ const canonical = new URL(path, business.siteUrl).toString();
 const absoluteImage = new URL(ogImage, business.siteUrl).toString();
 const pageSchemas = Array.isArray(schema) ? schema : [schema];
 const breadcrumbLabels: Record<string, string> = {
-  about: 'About', 'auto-recycling': 'Auto recycling', 'cash-for-junk-cars': 'Cash for junk cars',
-  contact: 'Contact', faq: 'FAQ', guides: 'Guides', 'junk-car-removal': 'Junk car removal',
-  'junk-car-towing': 'Junk car towing', privacy: 'Privacy', reviews: 'Reviews', 'service-areas': 'Service areas',
-  'service-regions': 'Regional pickup information',
-  ...Object.fromEntries(serviceAreas.map((area) => [area.slug, area.city])),
-  ...Object.fromEntries(serviceRegions.map((region) => [region.slug, region.name])),
+  contact: 'Contact', faq: 'FAQ', blog: 'Blog', privacy: 'Privacy', placemarks: 'Service area',
+  'about-brad': 'About Brad', testimonials: 'Testimonials', 'quote-calculator': 'Get a quote',
+  ...Object.fromEntries(placemarks.map((page) => [page.slug, page.name])),
+  ...Object.fromEntries(blogPosts.map((page) => [page.slug, page.heading])),
 };
 const pathSegments = path.split('/').filter(Boolean);
 const hasBreadcrumbSchema = pageSchemas.some((item) => item['@type'] === 'BreadcrumbList');
@@ -36,7 +34,7 @@ const automaticBreadcrumb = !noindex && path !== '/' && !hasBreadcrumbSchema ? {
     ...pathSegments.map((segment, index) => ({
       '@type': 'ListItem', position: index + 2,
       name: breadcrumbLabels[segment] ?? segment.replaceAll('-', ' ').replace(/^./, (letter) => letter.toUpperCase()),
-      item: new URL(`/${pathSegments.slice(0, index + 1).join('/')}`, business.siteUrl).toString(),
+      item: segment === 'placemarks' && index === 0 ? `${business.siteUrl}/#service-area` : new URL(`/${pathSegments.slice(0, index + 1).join('/')}`, business.siteUrl).toString(),
     })),
   ],
 } : null;

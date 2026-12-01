@@ -8,25 +8,20 @@ const root = new URL('../', import.meta.url);
 const inventory = JSON.parse(readFileSync(new URL('tests/fixtures/pre-overhaul-url-inventory.json', root), 'utf8'));
 const redirects = JSON.parse(readFileSync(new URL('vercel.json', root), 'utf8')).redirects;
 const legacy = JSON.parse(readFileSync(new URL('src/data/legacy-routes.json', root), 'utf8'));
-const directory = JSON.parse(readFileSync(new URL('src/data/city-directory.json', root), 'utf8'));
 const origin = 'https://merritts-auto-recycling.com';
 const aliases = new Map();
+// Since the December 2026 restoration the pre-August URLs are the live pages again:
+// rebuild URLs and old .html addresses fold into the clean original they redirect to.
 for (const row of inventory.routes) {
-  if (row.kind === 'invalid-font-artifact') continue;
-  if (row.destination) aliases.set(row.source, row.destination);
+  if (row.kind === 'invalid-font-artifact' || !row.source.endsWith('.html')) continue;
+  aliases.set(row.source, row.source.replace(/\.html$/, '').replace(/\/index$/, '') || '/');
 }
 for (const rule of redirects) {
-  if (!rule.has && /^\/[a-z0-9/._-]*$/i.test(rule.source) && rule.destination.startsWith('/')) aliases.set(rule.source, rule.destination);
+  if (!rule.has && /^\/[a-z0-9/._-]*$/i.test(rule.source) && rule.destination.startsWith('/')) aliases.set(rule.source, rule.destination.split('#')[0] || '/');
 }
-for (const [slug, destination] of Object.entries(legacy.areas)) {
-  aliases.set(`/placemarks/${slug}`, destination);
-  aliases.set(`/placemarks/${slug}.html`, destination);
-}
-for (const [slug, destination] of Object.entries(legacy.blogs)) {
-  aliases.set(`/blog/${slug}`, destination);
-  aliases.set(`/blog/${slug}.html`, destination);
-}
-const cityTerms = directory.flatMap((region) => region.cities.map((city) => city.city.toLowerCase()));
+for (const [slug, rebuilt] of Object.entries(legacy.areas)) aliases.set(rebuilt, `/placemarks/${slug}`);
+for (const [slug, rebuilt] of Object.entries(legacy.blogs)) aliases.set(rebuilt, `/blog/${slug}`);
+const cityTerms = [...Object.keys(legacy.areas).filter((key) => key.endsWith('-mn')).map((key) => key.slice(0, -3).replaceAll('-', ' ')), 'st paul', 'saint paul'];
 
 export function destinationFor(value) {
   const url = new URL(value);

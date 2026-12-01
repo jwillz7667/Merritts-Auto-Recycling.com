@@ -1,0 +1,21 @@
+---
+interface Props { html: string }
+const { html } = Astro.props;
+---
+<div class="legacy-prose"><Fragment set:html={html} /></div>
+<style>
+  .legacy-prose { max-width: 48rem; }
+  .legacy-prose :global(h2) { margin-top: 2.5rem; }
+  .legacy-prose :global(h2:first-child) { margin-top: 0; }
+  .legacy-prose :global(h3) { margin-top: 1.75rem; font-size: 1.2rem; }
+  .legacy-prose :global(p), .legacy-prose :global(ul), .legacy-prose :global(ol) { margin-top: 0.85rem; }
+  .legacy-prose :global(ul), .legacy-prose :global(ol) { padding-left: 1.25rem; }
+  .legacy-prose :global(li + li) { margin-top: 0.35rem; }
+  .legacy-prose :global(a) { text-decoration: underline; text-underline-offset: 0.2em; }
+  .legacy-prose :global(table) { width: 100%; border-collapse: collapse; margin-top: 1rem; display: block; overflow-x: auto; }
+  .legacy-prose :global(th), .legacy-prose :global(td) { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+  .legacy-prose :global(blockquote) { border-left: 4px solid var(--orange-dark); margin: 1.25rem 0 0; padding: 0.25rem 0 0.25rem 1rem; }
+  .legacy-prose :global(.legacy-steps) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; counter-reset: step; }
+  .legacy-prose :global(.legacy-steps li) { counter-increment: step; margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; font-weight: 600; }
+  .legacy-prose :global(.legacy-steps li::before) { content: counter(step); display: block; color: var(--orange-dark); font-size: 1.5rem; font-weight: 800; }
+</style>

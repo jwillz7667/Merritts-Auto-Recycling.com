@@ -6,244 +6,1123 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    {"source": "/(.*)", "has": [{"type": "host", "value": "www.merritts-auto-recycling.com"}], "destination": "https://merritts-auto-recycling.com/$1", "permanent": true},
-    {"source": "/images/footer-tow-truck.jpg", "destination": "/images/legacy/merritts-tow-truck.jpg", "permanent": true},
-    {"source": "/images/optimized/footer-tow-truck.jpg", "destination": "/images/legacy/merritts-tow-truck.jpg", "permanent": true},
-    {"source": "/images/optimized/footer-tow-truck.avif", "destination": "/images/legacy/merritts-tow-truck.avif", "permanent": true},
-    {"source": "/images/optimized/footer-tow-truck.webp", "destination": "/images/legacy/merritts-tow-truck.webp", "permanent": true},
-    {"source": "/images/slider/slide2.jpg", "destination": "/images/legacy/junk-car-removal.jpg", "permanent": true},
-    {"source": "/images/optimized/slider/slide2.jpg", "destination": "/images/legacy/junk-car-removal.jpg", "permanent": true},
-    {"source": "/images/optimized/slider/slide2.avif", "destination": "/images/legacy/junk-car-removal.jpg", "permanent": true},
-    {"source": "/images/optimized/slider/slide2.webp", "destination": "/images/legacy/junk-car-removal.jpg", "permanent": true},
-    {"source": "/images/slider/slide3.jpg", "destination": "/images/legacy/auto-recycling-yard.jpg", "permanent": true},
-    {"source": "/images/optimized/slider/slide3.jpg", "destination": "/images/legacy/auto-recycling-yard.jpg", "permanent": true},
-    {"source": "/images/optimized/slider/slide3.avif", "destination": "/images/legacy/auto-recycling-yard.jpg", "permanent": true},
-    {"source": "/images/optimized/slider/slide3.webp", "destination": "/images/legacy/auto-recycling-yard.jpg", "permanent": true},
-    {"source": "/index.html", "destination": "/", "permanent": true},
-    {"source": "/about-brad.html", "destination": "/about", "permanent": true},
-    {"source": "/about-brad", "destination": "/about", "permanent": true},
-    {"source": "/contact.html", "destination": "/contact", "permanent": true},
-    {"source": "/faq.html", "destination": "/faq", "permanent": true},
-    {"source": "/testimonials.html", "destination": "/reviews", "permanent": true},
-    {"source": "/testimonials", "destination": "/reviews", "permanent": true},
-    {"source": "/quote-calculator.html", "destination": "/get-a-quote", "permanent": true},
-    {"source": "/quote-calculator", "destination": "/get-a-quote", "permanent": true},
-    {"source": "/blog/index.html", "destination": "/guides", "permanent": true},
-    {"source": "/blog", "destination": "/guides", "permanent": true},
-    {"source": "/blog/auto-recycling-environmental-impact-twin-cities", "destination": "/guides/auto-recycling-environmental-considerations", "permanent": true},
-    {"source": "/blog/what-happens-to-car-after-pickup", "destination": "/guides/what-happens-after-junk-car-pickup", "permanent": true},
-    {"source": "/blog/how-much-is-my-junk-car-worth-minnesota-2026", "destination": "/guides/what-affects-a-junk-car-offer", "permanent": true},
-    {"source": "/blog/running-vs-non-running-junk-car-prices", "destination": "/guides/running-vs-non-running-car-value", "permanent": true},
-    {"source": "/blog/scrap-value-by-weight-minnesota-guide", "destination": "/guides/scrap-car-value-by-weight", "permanent": true},
-    {"source": "/blog/minnesota-junk-car-title-requirements", "destination": "/guides/minnesota-junk-car-documents", "permanent": true},
-    {"source": "/blog/mn-license-plates-before-junking", "destination": "/guides/minnesota-license-plates-before-junking", "permanent": true},
-    {"source": "/blog/free-junk-car-removal-minneapolis-mn", "destination": "/guides/minneapolis-junk-car-removal-costs-and-pickup", "permanent": true},
-    {"source": "/blog/junk-vs-tradein-vs-private-sale", "destination": "/guides/repair-trade-in-or-sell-a-junk-car", "permanent": true},
-    {"source": "/blog/top-10-most-junked-cars-minnesota", "destination": "/guides/vehicles-considered-for-recycling", "permanent": true},
-    {"source": "/service-areas/saint-paul", "destination": "/service-areas/st-paul", "permanent": true},
-    {"source": "/placemarks/brooklyn-center-mn.html", "destination": "/service-areas/brooklyn-center", "permanent": true},
-    {"source": "/placemarks/brooklyn-center-mn", "destination": "/service-areas/brooklyn-center", "permanent": true},
-    {"source": "/placemarks/minneapolis-mn.html", "destination": "/service-areas/minneapolis", "permanent": true},
-    {"source": "/placemarks/minneapolis-mn", "destination": "/service-areas/minneapolis", "permanent": true},
-    {"source": "/placemarks/st-paul-mn.html", "destination": "/service-areas/st-paul", "permanent": true},
-    {"source": "/placemarks/st-paul-mn", "destination": "/service-areas/st-paul", "permanent": true},
-    {"source": "/placemarks/saint-paul-mn.html", "destination": "/service-areas/st-paul", "permanent": true},
-    {"source": "/placemarks/saint-paul-mn", "destination": "/service-areas/st-paul", "permanent": true},
-    {"source": "/placemarks/brooklyn-park-mn.html", "destination": "/service-areas/brooklyn-park", "permanent": true},
-    {"source": "/placemarks/brooklyn-park-mn", "destination": "/service-areas/brooklyn-park", "permanent": true},
-    {"source": "/placemarks/maple-grove-mn.html", "destination": "/service-areas/maple-grove", "permanent": true},
-    {"source": "/placemarks/maple-grove-mn", "destination": "/service-areas/maple-grove", "permanent": true},
-    {"source": "/placemarks/plymouth-mn.html", "destination": "/service-areas/plymouth", "permanent": true},
-    {"source": "/placemarks/plymouth-mn", "destination": "/service-areas/plymouth", "permanent": true},
-    {"source": "/placemarks/blaine-mn.html", "destination": "/service-areas/blaine", "permanent": true},
-    {"source": "/placemarks/blaine-mn", "destination": "/service-areas/blaine", "permanent": true},
-    {"source": "/placemarks/coon-rapids-mn.html", "destination": "/service-areas/coon-rapids", "permanent": true},
-    {"source": "/placemarks/coon-rapids-mn", "destination": "/service-areas/coon-rapids", "permanent": true},
-    {"source": "/placemarks/anoka-mn.html", "destination": "/service-areas/anoka", "permanent": true},
-    {"source": "/placemarks/anoka-mn", "destination": "/service-areas/anoka", "permanent": true},
-    {"source": "/placemarks/bloomington-mn.html", "destination": "/service-areas/bloomington", "permanent": true},
-    {"source": "/placemarks/bloomington-mn", "destination": "/service-areas/bloomington", "permanent": true},
-    {"source": "/placemarks/eagan-mn.html", "destination": "/service-areas/eagan", "permanent": true},
-    {"source": "/placemarks/eagan-mn", "destination": "/service-areas/eagan", "permanent": true},
-    {"source": "/placemarks/woodbury-mn.html", "destination": "/service-areas/woodbury", "permanent": true},
-    {"source": "/placemarks/woodbury-mn", "destination": "/service-areas/woodbury", "permanent": true},
-    {"source": "/placemarks/burnsville-mn.html", "destination": "/service-areas/burnsville", "permanent": true},
-    {"source": "/placemarks/burnsville-mn", "destination": "/service-areas/burnsville", "permanent": true},
-    {"source": "/placemarks/roseville-mn.html", "destination": "/service-areas/roseville", "permanent": true},
-    {"source": "/placemarks/roseville-mn", "destination": "/service-areas/roseville", "permanent": true},
-    {"source": "/placemarks/eden-prairie-mn.html", "destination": "/service-areas/eden-prairie", "permanent": true},
-    {"source": "/placemarks/eden-prairie-mn", "destination": "/service-areas/eden-prairie", "permanent": true},
-    {"source": "/placemarks/buffalo-mn.html", "destination": "/service-areas/buffalo", "permanent": true},
-    {"source": "/placemarks/buffalo-mn", "destination": "/service-areas/buffalo", "permanent": true},
-    {"source": "/placemarks/albertville-mn", "destination": "/service-areas/albertville", "permanent": true},
-    {"source": "/placemarks/albertville-mn.html", "destination": "/service-areas/albertville", "permanent": true},
-    {"source": "/placemarks/andover-mn", "destination": "/service-areas/andover", "permanent": true},
-    {"source": "/placemarks/andover-mn.html", "destination": "/service-areas/andover", "permanent": true},
-    {"source": "/placemarks/champlin-mn", "destination": "/service-areas/champlin", "permanent": true},
-    {"source": "/placemarks/champlin-mn.html", "destination": "/service-areas/champlin", "permanent": true},
-    {"source": "/placemarks/columbia-heights-mn", "destination": "/service-areas/columbia-heights", "permanent": true},
-    {"source": "/placemarks/columbia-heights-mn.html", "destination": "/service-areas/columbia-heights", "permanent": true},
-    {"source": "/placemarks/crystal-mn", "destination": "/service-areas/crystal", "permanent": true},
-    {"source": "/placemarks/crystal-mn.html", "destination": "/service-areas/crystal", "permanent": true},
-    {"source": "/placemarks/dayton-mn", "destination": "/service-areas/dayton", "permanent": true},
-    {"source": "/placemarks/dayton-mn.html", "destination": "/service-areas/dayton", "permanent": true},
-    {"source": "/placemarks/elk-river-mn", "destination": "/service-areas/elk-river", "permanent": true},
-    {"source": "/placemarks/elk-river-mn.html", "destination": "/service-areas/elk-river", "permanent": true},
-    {"source": "/placemarks/fridley-mn", "destination": "/service-areas/fridley", "permanent": true},
-    {"source": "/placemarks/fridley-mn.html", "destination": "/service-areas/fridley", "permanent": true},
-    {"source": "/placemarks/ham-lake-mn", "destination": "/service-areas/ham-lake", "permanent": true},
-    {"source": "/placemarks/ham-lake-mn.html", "destination": "/service-areas/ham-lake", "permanent": true},
-    {"source": "/placemarks/monticello-mn", "destination": "/service-areas/monticello", "permanent": true},
-    {"source": "/placemarks/monticello-mn.html", "destination": "/service-areas/monticello", "permanent": true},
-    {"source": "/placemarks/new-brighton-mn", "destination": "/service-areas/new-brighton", "permanent": true},
-    {"source": "/placemarks/new-brighton-mn.html", "destination": "/service-areas/new-brighton", "permanent": true},
-    {"source": "/placemarks/new-hope-mn", "destination": "/service-areas/new-hope", "permanent": true},
-    {"source": "/placemarks/new-hope-mn.html", "destination": "/service-areas/new-hope", "permanent": true},
-    {"source": "/placemarks/osseo-mn", "destination": "/service-areas/osseo", "permanent": true},
-    {"source": "/placemarks/osseo-mn.html", "destination": "/service-areas/osseo", "permanent": true},
-    {"source": "/placemarks/otsego-mn", "destination": "/service-areas/otsego", "permanent": true},
-    {"source": "/placemarks/otsego-mn.html", "destination": "/service-areas/otsego", "permanent": true},
-    {"source": "/placemarks/ramsey-mn", "destination": "/service-areas/ramsey", "permanent": true},
-    {"source": "/placemarks/ramsey-mn.html", "destination": "/service-areas/ramsey", "permanent": true},
-    {"source": "/placemarks/robbinsdale-mn", "destination": "/service-areas/robbinsdale", "permanent": true},
-    {"source": "/placemarks/robbinsdale-mn.html", "destination": "/service-areas/robbinsdale", "permanent": true},
-    {"source": "/placemarks/rogers-mn", "destination": "/service-areas/rogers", "permanent": true},
-    {"source": "/placemarks/rogers-mn.html", "destination": "/service-areas/rogers", "permanent": true},
-    {"source": "/placemarks/st-michael-mn", "destination": "/service-areas/st-michael", "permanent": true},
-    {"source": "/placemarks/st-michael-mn.html", "destination": "/service-areas/st-michael", "permanent": true},
-    {"source": "/placemarks/becker-mn", "destination": "/service-areas/becker", "permanent": true},
-    {"source": "/placemarks/becker-mn.html", "destination": "/service-areas/becker", "permanent": true},
-    {"source": "/placemarks/big-lake-mn", "destination": "/service-areas/big-lake", "permanent": true},
-    {"source": "/placemarks/big-lake-mn.html", "destination": "/service-areas/big-lake", "permanent": true},
-    {"source": "/placemarks/clear-lake-mn", "destination": "/service-areas/clear-lake", "permanent": true},
-    {"source": "/placemarks/clear-lake-mn.html", "destination": "/service-areas/clear-lake", "permanent": true},
-    {"source": "/placemarks/orrock-mn", "destination": "/service-areas/orrock", "permanent": true},
-    {"source": "/placemarks/orrock-mn.html", "destination": "/service-areas/orrock", "permanent": true},
-    {"source": "/placemarks/zimmerman-mn", "destination": "/service-areas/zimmerman", "permanent": true},
-    {"source": "/placemarks/zimmerman-mn.html", "destination": "/service-areas/zimmerman", "permanent": true},
-    {"source": "/placemarks/sherburne-county-mn", "destination": "/service-regions/sherburne-county", "permanent": true},
-    {"source": "/placemarks/sherburne-county-mn.html", "destination": "/service-regions/sherburne-county", "permanent": true},
-    {"source": "/placemarks/clearwater-mn", "destination": "/service-areas/clearwater", "permanent": true},
-    {"source": "/placemarks/clearwater-mn.html", "destination": "/service-areas/clearwater", "permanent": true},
-    {"source": "/placemarks/hanover-mn", "destination": "/service-areas/hanover", "permanent": true},
-    {"source": "/placemarks/hanover-mn.html", "destination": "/service-areas/hanover", "permanent": true},
-    {"source": "/placemarks/maple-lake-mn", "destination": "/service-areas/maple-lake", "permanent": true},
-    {"source": "/placemarks/maple-lake-mn.html", "destination": "/service-areas/maple-lake", "permanent": true},
-    {"source": "/placemarks/rockford-mn", "destination": "/service-areas/rockford", "permanent": true},
-    {"source": "/placemarks/rockford-mn.html", "destination": "/service-areas/rockford", "permanent": true},
-    {"source": "/placemarks/wright-county-mn", "destination": "/service-regions/wright-county", "permanent": true},
-    {"source": "/placemarks/wright-county-mn.html", "destination": "/service-regions/wright-county", "permanent": true},
-    {"source": "/placemarks/corcoran-mn", "destination": "/service-areas/corcoran", "permanent": true},
-    {"source": "/placemarks/corcoran-mn.html", "destination": "/service-areas/corcoran", "permanent": true},
-    {"source": "/placemarks/hennepin-county-mn", "destination": "/service-regions/hennepin-county", "permanent": true},
-    {"source": "/placemarks/hennepin-county-mn.html", "destination": "/service-regions/hennepin-county", "permanent": true},
-    {"source": "/placemarks/nowthen-mn", "destination": "/service-areas/nowthen", "permanent": true},
-    {"source": "/placemarks/nowthen-mn.html", "destination": "/service-areas/nowthen", "permanent": true},
-    {"source": "/placemarks/oak-grove-mn", "destination": "/service-areas/oak-grove", "permanent": true},
-    {"source": "/placemarks/oak-grove-mn.html", "destination": "/service-areas/oak-grove", "permanent": true},
-    {"source": "/placemarks/st-francis-mn", "destination": "/service-areas/st-francis", "permanent": true},
-    {"source": "/placemarks/st-francis-mn.html", "destination": "/service-areas/st-francis", "permanent": true},
-    {"source": "/placemarks/spring-lake-park-mn", "destination": "/service-areas/spring-lake-park", "permanent": true},
-    {"source": "/placemarks/spring-lake-park-mn.html", "destination": "/service-areas/spring-lake-park", "permanent": true},
-    {"source": "/placemarks/foley-mn", "destination": "/service-areas/foley", "permanent": true},
-    {"source": "/placemarks/foley-mn.html", "destination": "/service-areas/foley", "permanent": true},
-    {"source": "/placemarks/foreston-mn", "destination": "/service-areas/foreston", "permanent": true},
-    {"source": "/placemarks/foreston-mn.html", "destination": "/service-areas/foreston", "permanent": true},
-    {"source": "/placemarks/milaca-mn", "destination": "/service-areas/milaca", "permanent": true},
-    {"source": "/placemarks/milaca-mn.html", "destination": "/service-areas/milaca", "permanent": true},
-    {"source": "/placemarks/princeton-mn", "destination": "/service-areas/princeton", "permanent": true},
-    {"source": "/placemarks/princeton-mn.html", "destination": "/service-areas/princeton", "permanent": true},
-    {"source": "/placemarks/sartell-mn", "destination": "/service-areas/sartell", "permanent": true},
-    {"source": "/placemarks/sartell-mn.html", "destination": "/service-areas/sartell", "permanent": true},
-    {"source": "/placemarks/sauk-rapids-mn", "destination": "/service-areas/sauk-rapids", "permanent": true},
-    {"source": "/placemarks/sauk-rapids-mn.html", "destination": "/service-areas/sauk-rapids", "permanent": true},
-    {"source": "/placemarks/st-cloud-mn", "destination": "/service-areas/st-cloud", "permanent": true},
-    {"source": "/placemarks/st-cloud-mn.html", "destination": "/service-areas/st-cloud", "permanent": true},
-    {"source": "/placemarks/waite-park-mn", "destination": "/service-areas/waite-park", "permanent": true},
-    {"source": "/placemarks/waite-park-mn.html", "destination": "/service-areas/waite-park", "permanent": true},
-    {"source": "/placemarks/minnesota", "destination": "/service-regions/minnesota", "permanent": true},
-    {"source": "/placemarks/minnesota.html", "destination": "/service-regions/minnesota", "permanent": true},
-    {"source": "/form/process-contact.php", "destination": "/api/contact", "permanent": true},
-    {"source": "/form/process-quote.php", "destination": "/api/quote", "permanent": true},
-    {"source": "/form/process-appointment.php", "destination": "/api/appointment", "permanent": true},
-    {"source": "/placemarks/mounds-view-mn", "destination": "/service-areas/mounds-view", "permanent": true},
-    {"source": "/placemarks/mounds-view-mn.html", "destination": "/service-areas/mounds-view", "permanent": true},
-    {"source": "/placemarks/shoreview-mn", "destination": "/service-areas/shoreview", "permanent": true},
-    {"source": "/placemarks/shoreview-mn.html", "destination": "/service-areas/shoreview", "permanent": true},
-    {"source": "/placemarks/lino-lakes-mn", "destination": "/service-areas/lino-lakes", "permanent": true},
-    {"source": "/placemarks/lino-lakes-mn.html", "destination": "/service-areas/lino-lakes", "permanent": true},
-    {"source": "/placemarks/golden-valley-mn", "destination": "/service-areas/golden-valley", "permanent": true},
-    {"source": "/placemarks/golden-valley-mn.html", "destination": "/service-areas/golden-valley", "permanent": true},
-    {"source": "/placemarks/st-louis-park-mn", "destination": "/service-areas/st-louis-park", "permanent": true},
-    {"source": "/placemarks/st-louis-park-mn.html", "destination": "/service-areas/st-louis-park", "permanent": true},
-    {"source": "/placemarks/hopkins-mn", "destination": "/service-areas/hopkins", "permanent": true},
-    {"source": "/placemarks/hopkins-mn.html", "destination": "/service-areas/hopkins", "permanent": true},
-    {"source": "/placemarks/minnetonka-mn", "destination": "/service-areas/minnetonka", "permanent": true},
-    {"source": "/placemarks/minnetonka-mn.html", "destination": "/service-areas/minnetonka", "permanent": true},
-    {"source": "/placemarks/edina-mn", "destination": "/service-areas/edina", "permanent": true},
-    {"source": "/placemarks/edina-mn.html", "destination": "/service-areas/edina", "permanent": true},
-    {"source": "/placemarks/wayzata-mn", "destination": "/service-areas/wayzata", "permanent": true},
-    {"source": "/placemarks/wayzata-mn.html", "destination": "/service-areas/wayzata", "permanent": true},
-    {"source": "/placemarks/medina-mn", "destination": "/service-areas/medina", "permanent": true},
-    {"source": "/placemarks/medina-mn.html", "destination": "/service-areas/medina", "permanent": true},
-    {"source": "/placemarks/chanhassen-mn", "destination": "/service-areas/chanhassen", "permanent": true},
-    {"source": "/placemarks/chanhassen-mn.html", "destination": "/service-areas/chanhassen", "permanent": true},
-    {"source": "/placemarks/chaska-mn", "destination": "/service-areas/chaska", "permanent": true},
-    {"source": "/placemarks/chaska-mn.html", "destination": "/service-areas/chaska", "permanent": true},
-    {"source": "/placemarks/victoria-mn", "destination": "/service-areas/victoria", "permanent": true},
-    {"source": "/placemarks/victoria-mn.html", "destination": "/service-areas/victoria", "permanent": true},
-    {"source": "/placemarks/waconia-mn", "destination": "/service-areas/waconia", "permanent": true},
-    {"source": "/placemarks/waconia-mn.html", "destination": "/service-areas/waconia", "permanent": true},
-    {"source": "/placemarks/richfield-mn", "destination": "/service-areas/richfield", "permanent": true},
-    {"source": "/placemarks/richfield-mn.html", "destination": "/service-areas/richfield", "permanent": true},
-    {"source": "/placemarks/apple-valley-mn", "destination": "/service-areas/apple-valley", "permanent": true},
-    {"source": "/placemarks/apple-valley-mn.html", "destination": "/service-areas/apple-valley", "permanent": true},
-    {"source": "/placemarks/lakeville-mn", "destination": "/service-areas/lakeville", "permanent": true},
-    {"source": "/placemarks/lakeville-mn.html", "destination": "/service-areas/lakeville", "permanent": true},
-    {"source": "/placemarks/rosemount-mn", "destination": "/service-areas/rosemount", "permanent": true},
-    {"source": "/placemarks/rosemount-mn.html", "destination": "/service-areas/rosemount", "permanent": true},
-    {"source": "/placemarks/farmington-mn", "destination": "/service-areas/farmington", "permanent": true},
-    {"source": "/placemarks/farmington-mn.html", "destination": "/service-areas/farmington", "permanent": true},
-    {"source": "/placemarks/savage-mn", "destination": "/service-areas/savage", "permanent": true},
-    {"source": "/placemarks/savage-mn.html", "destination": "/service-areas/savage", "permanent": true},
-    {"source": "/placemarks/shakopee-mn", "destination": "/service-areas/shakopee", "permanent": true},
-    {"source": "/placemarks/shakopee-mn.html", "destination": "/service-areas/shakopee", "permanent": true},
-    {"source": "/placemarks/prior-lake-mn", "destination": "/service-areas/prior-lake", "permanent": true},
-    {"source": "/placemarks/prior-lake-mn.html", "destination": "/service-areas/prior-lake", "permanent": true},
-    {"source": "/placemarks/maplewood-mn", "destination": "/service-areas/maplewood", "permanent": true},
-    {"source": "/placemarks/maplewood-mn.html", "destination": "/service-areas/maplewood", "permanent": true},
-    {"source": "/placemarks/oakdale-mn", "destination": "/service-areas/oakdale", "permanent": true},
-    {"source": "/placemarks/oakdale-mn.html", "destination": "/service-areas/oakdale", "permanent": true},
-    {"source": "/placemarks/cottage-grove-mn", "destination": "/service-areas/cottage-grove", "permanent": true},
-    {"source": "/placemarks/cottage-grove-mn.html", "destination": "/service-areas/cottage-grove", "permanent": true},
-    {"source": "/placemarks/white-bear-lake-mn", "destination": "/service-areas/white-bear-lake", "permanent": true},
-    {"source": "/placemarks/white-bear-lake-mn.html", "destination": "/service-areas/white-bear-lake", "permanent": true},
-    {"source": "/placemarks/stillwater-mn", "destination": "/service-areas/stillwater", "permanent": true},
-    {"source": "/placemarks/stillwater-mn.html", "destination": "/service-areas/stillwater", "permanent": true},
-    {"source": "/placemarks/forest-lake-mn", "destination": "/service-areas/forest-lake", "permanent": true},
-    {"source": "/placemarks/forest-lake-mn.html", "destination": "/service-areas/forest-lake", "permanent": true},
-    {"source": "/placemarks/inver-grove-heights-mn", "destination": "/service-areas/inver-grove-heights", "permanent": true},
-    {"source": "/placemarks/inver-grove-heights-mn.html", "destination": "/service-areas/inver-grove-heights", "permanent": true},
-    {"source": "/placemarks/west-st-paul-mn", "destination": "/service-areas/west-st-paul", "permanent": true},
-    {"source": "/placemarks/west-st-paul-mn.html", "destination": "/service-areas/west-st-paul", "permanent": true},
-    {"source": "/placemarks/south-st-paul-mn", "destination": "/service-areas/south-st-paul", "permanent": true},
-    {"source": "/placemarks/south-st-paul-mn.html", "destination": "/service-areas/south-st-paul", "permanent": true},
-    {"source": "/placemarks/north-st-paul-mn", "destination": "/service-areas/north-st-paul", "permanent": true},
-    {"source": "/placemarks/north-st-paul-mn.html", "destination": "/service-areas/north-st-paul", "permanent": true}
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.merritts-auto-recycling.com"
+        }
+      ],
+      "destination": "https://merritts-auto-recycling.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/cash-for-junk-cars",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/junk-car-removal",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auto-recycling",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/junk-car-towing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/brooklyn-center",
+      "destination": "/placemarks/brooklyn-center-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/minneapolis",
+      "destination": "/placemarks/minneapolis-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/st-paul",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/brooklyn-park",
+      "destination": "/placemarks/brooklyn-park-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/maple-grove",
+      "destination": "/placemarks/maple-grove-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/plymouth",
+      "destination": "/placemarks/plymouth-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/blaine",
+      "destination": "/placemarks/blaine-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/coon-rapids",
+      "destination": "/placemarks/coon-rapids-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/anoka",
+      "destination": "/placemarks/anoka-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/bloomington",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/eagan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/woodbury",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/burnsville",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/roseville",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/eden-prairie",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/buffalo",
+      "destination": "/placemarks/buffalo-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/ramsey",
+      "destination": "/placemarks/ramsey-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/rogers",
+      "destination": "/placemarks/rogers-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/ham-lake",
+      "destination": "/placemarks/ham-lake-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/andover",
+      "destination": "/placemarks/andover-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/champlin",
+      "destination": "/placemarks/champlin-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/columbia-heights",
+      "destination": "/placemarks/columbia-heights-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/crystal",
+      "destination": "/placemarks/crystal-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/new-hope",
+      "destination": "/placemarks/new-hope-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/robbinsdale",
+      "destination": "/placemarks/robbinsdale-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/fridley",
+      "destination": "/placemarks/fridley-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/new-brighton",
+      "destination": "/placemarks/new-brighton-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/osseo",
+      "destination": "/placemarks/osseo-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/dayton",
+      "destination": "/placemarks/dayton-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/elk-river",
+      "destination": "/placemarks/elk-river-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/otsego",
+      "destination": "/placemarks/otsego-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/monticello",
+      "destination": "/placemarks/monticello-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/st-michael",
+      "destination": "/placemarks/st-michael-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/albertville",
+      "destination": "/placemarks/albertville-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/mounds-view",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/shoreview",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/lino-lakes",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/golden-valley",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/st-louis-park",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/hopkins",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/minnetonka",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/edina",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/wayzata",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/medina",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/chanhassen",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/chaska",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/victoria",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/waconia",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/richfield",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/apple-valley",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/lakeville",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/rosemount",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/farmington",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/savage",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/shakopee",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/prior-lake",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/maplewood",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/oakdale",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/cottage-grove",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/white-bear-lake",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/stillwater",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/forest-lake",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/inver-grove-heights",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/west-st-paul",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/south-st-paul",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/north-st-paul",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/becker",
+      "destination": "/placemarks/becker-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/big-lake",
+      "destination": "/placemarks/big-lake-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/clear-lake",
+      "destination": "/placemarks/clear-lake-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/clearwater",
+      "destination": "/placemarks/clearwater-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/corcoran",
+      "destination": "/placemarks/corcoran-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/foley",
+      "destination": "/placemarks/foley-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/foreston",
+      "destination": "/placemarks/foreston-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/hanover",
+      "destination": "/placemarks/hanover-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/maple-lake",
+      "destination": "/placemarks/maple-lake-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/milaca",
+      "destination": "/placemarks/milaca-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/nowthen",
+      "destination": "/placemarks/nowthen-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/oak-grove",
+      "destination": "/placemarks/oak-grove-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/orrock",
+      "destination": "/placemarks/orrock-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/princeton",
+      "destination": "/placemarks/princeton-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/rockford",
+      "destination": "/placemarks/rockford-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/sartell",
+      "destination": "/placemarks/sartell-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/sauk-rapids",
+      "destination": "/placemarks/sauk-rapids-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/spring-lake-park",
+      "destination": "/placemarks/spring-lake-park-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/st-cloud",
+      "destination": "/placemarks/st-cloud-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/st-francis",
+      "destination": "/placemarks/st-francis-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/waite-park",
+      "destination": "/placemarks/waite-park-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/zimmerman",
+      "destination": "/placemarks/zimmerman-mn",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-brad",
+      "permanent": true
+    },
+    {
+      "source": "/reviews",
+      "destination": "/testimonials",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/get-a-quote",
+      "destination": "/quote-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/service-regions",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-regions/hennepin-county",
+      "destination": "/placemarks/hennepin-county-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-regions/wright-county",
+      "destination": "/placemarks/wright-county-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-regions/sherburne-county",
+      "destination": "/placemarks/sherburne-county-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-regions/north-metro",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-regions/central-minnesota",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-regions/minnesota",
+      "destination": "/placemarks/minnesota",
+      "permanent": true
+    },
+    {
+      "source": "/guides/prepare-an-unwanted-car-for-pickup",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/guides/minnesota-junk-car-documents",
+      "destination": "/blog/minnesota-junk-car-title-requirements",
+      "permanent": true
+    },
+    {
+      "source": "/guides/what-affects-a-junk-car-offer",
+      "destination": "/blog/how-much-is-my-junk-car-worth-minnesota-2026",
+      "permanent": true
+    },
+    {
+      "source": "/guides/what-happens-after-junk-car-pickup",
+      "destination": "/blog/what-happens-to-car-after-pickup",
+      "permanent": true
+    },
+    {
+      "source": "/guides/non-running-car-removal-checklist",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/guides/scrap-car-value-by-weight",
+      "destination": "/blog/scrap-value-by-weight-minnesota-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/repair-trade-in-or-sell-a-junk-car",
+      "destination": "/blog/junk-vs-tradein-vs-private-sale",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cash-for-junkers-mn-vs-merritts",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/guides/minnesota-license-plates-before-junking",
+      "destination": "/blog/mn-license-plates-before-junking",
+      "permanent": true
+    },
+    {
+      "source": "/guides/running-vs-non-running-car-value",
+      "destination": "/blog/running-vs-non-running-junk-car-prices",
+      "permanent": true
+    },
+    {
+      "source": "/guides/vehicles-considered-for-recycling",
+      "destination": "/blog/top-10-most-junked-cars-minnesota",
+      "permanent": true
+    },
+    {
+      "source": "/guides/auto-recycling-environmental-considerations",
+      "destination": "/blog/auto-recycling-environmental-impact-twin-cities",
+      "permanent": true
+    },
+    {
+      "source": "/guides/minneapolis-junk-car-removal-costs-and-pickup",
+      "destination": "/blog/free-junk-car-removal-minneapolis-mn",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/saint-paul",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/about-brad.html",
+      "destination": "/about-brad",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/auto-recycling-environmental-impact-twin-cities.html",
+      "destination": "/blog/auto-recycling-environmental-impact-twin-cities",
+      "permanent": true
+    },
+    {
+      "source": "/blog/free-junk-car-removal-minneapolis-mn.html",
+      "destination": "/blog/free-junk-car-removal-minneapolis-mn",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-much-is-my-junk-car-worth-minnesota-2026.html",
+      "destination": "/blog/how-much-is-my-junk-car-worth-minnesota-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/junk-vs-tradein-vs-private-sale.html",
+      "destination": "/blog/junk-vs-tradein-vs-private-sale",
+      "permanent": true
+    },
+    {
+      "source": "/blog/minnesota-junk-car-title-requirements.html",
+      "destination": "/blog/minnesota-junk-car-title-requirements",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mn-license-plates-before-junking.html",
+      "destination": "/blog/mn-license-plates-before-junking",
+      "permanent": true
+    },
+    {
+      "source": "/blog/running-vs-non-running-junk-car-prices.html",
+      "destination": "/blog/running-vs-non-running-junk-car-prices",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scrap-value-by-weight-minnesota-guide.html",
+      "destination": "/blog/scrap-value-by-weight-minnesota-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/top-10-most-junked-cars-minnesota.html",
+      "destination": "/blog/top-10-most-junked-cars-minnesota",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-happens-to-car-after-pickup.html",
+      "destination": "/blog/what-happens-to-car-after-pickup",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/albertville-mn.html",
+      "destination": "/placemarks/albertville-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/andover-mn.html",
+      "destination": "/placemarks/andover-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/anoka-mn.html",
+      "destination": "/placemarks/anoka-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/becker-mn.html",
+      "destination": "/placemarks/becker-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/big-lake-mn.html",
+      "destination": "/placemarks/big-lake-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/blaine-mn.html",
+      "destination": "/placemarks/blaine-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/brooklyn-center-mn.html",
+      "destination": "/placemarks/brooklyn-center-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/brooklyn-park-mn.html",
+      "destination": "/placemarks/brooklyn-park-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/buffalo-mn.html",
+      "destination": "/placemarks/buffalo-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/champlin-mn.html",
+      "destination": "/placemarks/champlin-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/clear-lake-mn.html",
+      "destination": "/placemarks/clear-lake-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/clearwater-mn.html",
+      "destination": "/placemarks/clearwater-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/columbia-heights-mn.html",
+      "destination": "/placemarks/columbia-heights-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/coon-rapids-mn.html",
+      "destination": "/placemarks/coon-rapids-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/corcoran-mn.html",
+      "destination": "/placemarks/corcoran-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/crystal-mn.html",
+      "destination": "/placemarks/crystal-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/dayton-mn.html",
+      "destination": "/placemarks/dayton-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/elk-river-mn.html",
+      "destination": "/placemarks/elk-river-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/foley-mn.html",
+      "destination": "/placemarks/foley-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/foreston-mn.html",
+      "destination": "/placemarks/foreston-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/fridley-mn.html",
+      "destination": "/placemarks/fridley-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/ham-lake-mn.html",
+      "destination": "/placemarks/ham-lake-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/hanover-mn.html",
+      "destination": "/placemarks/hanover-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/hennepin-county-mn.html",
+      "destination": "/placemarks/hennepin-county-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/maple-grove-mn.html",
+      "destination": "/placemarks/maple-grove-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/maple-lake-mn.html",
+      "destination": "/placemarks/maple-lake-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/milaca-mn.html",
+      "destination": "/placemarks/milaca-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/minneapolis-mn.html",
+      "destination": "/placemarks/minneapolis-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/minnesota.html",
+      "destination": "/placemarks/minnesota",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/monticello-mn.html",
+      "destination": "/placemarks/monticello-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/new-brighton-mn.html",
+      "destination": "/placemarks/new-brighton-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/new-hope-mn.html",
+      "destination": "/placemarks/new-hope-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/nowthen-mn.html",
+      "destination": "/placemarks/nowthen-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/oak-grove-mn.html",
+      "destination": "/placemarks/oak-grove-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/orrock-mn.html",
+      "destination": "/placemarks/orrock-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/osseo-mn.html",
+      "destination": "/placemarks/osseo-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/otsego-mn.html",
+      "destination": "/placemarks/otsego-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/plymouth-mn.html",
+      "destination": "/placemarks/plymouth-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/princeton-mn.html",
+      "destination": "/placemarks/princeton-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/ramsey-mn.html",
+      "destination": "/placemarks/ramsey-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/robbinsdale-mn.html",
+      "destination": "/placemarks/robbinsdale-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/rockford-mn.html",
+      "destination": "/placemarks/rockford-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/rogers-mn.html",
+      "destination": "/placemarks/rogers-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/sartell-mn.html",
+      "destination": "/placemarks/sartell-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/sauk-rapids-mn.html",
+      "destination": "/placemarks/sauk-rapids-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/sherburne-county-mn.html",
+      "destination": "/placemarks/sherburne-county-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/spring-lake-park-mn.html",
+      "destination": "/placemarks/spring-lake-park-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/st-cloud-mn.html",
+      "destination": "/placemarks/st-cloud-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/st-francis-mn.html",
+      "destination": "/placemarks/st-francis-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/st-michael-mn.html",
+      "destination": "/placemarks/st-michael-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/waite-park-mn.html",
+      "destination": "/placemarks/waite-park-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/wright-county-mn.html",
+      "destination": "/placemarks/wright-county-mn",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/zimmerman-mn.html",
+      "destination": "/placemarks/zimmerman-mn",
+      "permanent": true
+    },
+    {
+      "source": "/quote-calculator.html",
+      "destination": "/quote-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials.html",
+      "destination": "/testimonials",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/service-regions/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/images/footer-tow-truck.jpg",
+      "destination": "/images/legacy/merritts-tow-truck.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/footer-tow-truck.jpg",
+      "destination": "/images/legacy/merritts-tow-truck.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/footer-tow-truck.avif",
+      "destination": "/images/legacy/merritts-tow-truck.avif",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/footer-tow-truck.webp",
+      "destination": "/images/legacy/merritts-tow-truck.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/slider/slide2.jpg",
+      "destination": "/images/legacy/junk-car-removal.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/slider/slide2.jpg",
+      "destination": "/images/legacy/junk-car-removal.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/slider/slide2.avif",
+      "destination": "/images/legacy/junk-car-removal.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/slider/slide2.webp",
+      "destination": "/images/legacy/junk-car-removal.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/slider/slide3.jpg",
+      "destination": "/images/legacy/auto-recycling-yard.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/slider/slide3.jpg",
+      "destination": "/images/legacy/auto-recycling-yard.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/slider/slide3.avif",
+      "destination": "/images/legacy/auto-recycling-yard.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/optimized/slider/slide3.webp",
+      "destination": "/images/legacy/auto-recycling-yard.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/form/process-contact.php",
+      "destination": "/api/contact",
+      "permanent": true
+    },
+    {
+      "source": "/form/process-quote.php",
+      "destination": "/api/quote",
+      "permanent": true
+    },
+    {
+      "source": "/form/process-appointment.php",
+      "destination": "/api/appointment",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "X-Frame-Options", "value": "DENY" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
-      { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
-      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; font-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" }
-    ] },
-    { "source": "/(brand|images|_astro)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(sitemap.xml|robots.txt)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=3600" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; font-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/(brand|images|_astro)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(sitemap.xml|robots.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=3600"
+        }
+      ]
+    }
   ],
-  "functions": { "api/*.ts": { "maxDuration": 30, "memory": 256 } },
-  "regions": ["iad1"]
+  "functions": {
+    "api/*.ts": {
+      "maxDuration": 30,
+      "memory": 256
+    }
+  },
+  "regions": [
+    "iad1"
+  ]
 }

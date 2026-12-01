@@ -22,7 +22,7 @@ const indexable = new Set();
 const internalLinks = new Map();
 const fragmentTargets = new Map();
 const fragmentLinks = [];
-const forbidden = ['$1', 'Rated #1', 'top dollar', 'paid cash on the spot', 'Most junk cars in the Twin Cities range', 'aggregateRating', 'FAQPage', '/get-cash-offer'];
+const forbidden = ['Rated #1', 'rated #1', 'top dollar', 'Top Dollar', 'Top-dollar', 'top-dollar', 'paid cash on the spot', 'aggregateRating', 'ratingValue', 'FAQPage', '/get-cash-offer', 'Skip to main content</p>'];
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const route = routeOf(file);
@@ -53,7 +53,7 @@ for (const file of pages) {
   if (!Array.isArray(graph)) fail(`${route} lacks an entity graph.`);
   const businesses = graph.filter((item) => item['@id'] === `${origin}/#business`);
   if (businesses.length !== 1 || businesses[0].address?.addressLocality !== 'Brooklyn Center') fail(`${route} changes the canonical business identity.`);
-  if (!businesses[0].areaServed?.some((item) => item.name === 'Saint Paul, Minnesota')) fail(`${route} omits Saint Paul coverage.`);
+  if (!businesses[0].areaServed?.some((item) => item.name === 'Minneapolis, Minnesota')) fail(`${route} omits Minneapolis coverage.`);
   for (const article of graph.filter((item) => item['@type'] === 'Article')) {
     if (!Array.isArray(article.image) || !article.image.length) fail(`${route} lacks article imagery.`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(article.datePublished ?? '') || !/^\d{4}-\d{2}-\d{2}$/.test(article.dateModified ?? '') || article.dateModified < article.datePublished) fail(`${route} has invalid article dates.`);
@@ -99,43 +99,28 @@ const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) =>
 if (new Set(sitemapUrls).size !== sitemapUrls.length || sitemapUrls.length !== indexable.size) fail('sitemap does not match the unique indexable URLs.');
 for (const route of indexable) if (!sitemapUrls.includes(new URL(route, origin).href)) fail(`sitemap omits ${route}.`);
 for (const url of sitemapUrls) if (new URL(url).origin !== origin || !indexable.has(new URL(url).pathname)) fail(`invalid sitemap destination: ${url}.`);
-// The public city directory is the independent coverage inventory. A city must
-// have its own indexable page and a direct directory link; an unlinked label or
-// a county-level substitute must never satisfy the city-page release check.
-const cityDirectory = JSON.parse(readFileSync(new URL('../src/data/city-directory.json', import.meta.url), 'utf8'));
-const directoryLinks = new Set(tags(readFileSync(fileFor('/service-areas'), 'utf8'), 'a')
-  .filter((link) => link.href)
-  .map((link) => new URL(link.href, origin))
-  .filter((url) => url.origin === origin && !url.search && !url.hash)
-  .map((url) => url.pathname));
-const directorySlugs = new Set();
-for (const region of cityDirectory) {
-  if (!region.name || !Array.isArray(region.cities) || !region.cities.length) fail('city directory contains an empty or invalid region.');
-  for (const city of region.cities) {
-    if (!city.city || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(city.slug ?? '')) fail('city directory contains an invalid city name or slug.');
-    if (directorySlugs.has(city.slug)) fail(`city directory duplicates ${city.slug}.`);
-    directorySlugs.add(city.slug);
-    const route = `/service-areas/${city.slug}`;
-    if (!existsSync(fileFor(route)) || !indexable.has(route)) fail(`directory city lacks its own indexable page: ${city.city}.`);
-    if (!directoryLinks.has(route)) fail(`directory city lacks a direct link to its own page: ${city.city}.`);
-    if (!sitemapUrls.includes(new URL(route, origin).href)) fail(`sitemap omits directory city: ${city.city}.`);
-  }
+// Every pre-August service-area page must be restored at its original URL,
+// indexable, in the sitemap and linked directly from the homepage city list.
+const manifest = JSON.parse(readFileSync(new URL('../src/data/legacy-routes.json', import.meta.url), 'utf8'));
+const homeLinks = new Set(tags(readFileSync(fileFor('/'), 'utf8'), 'a').filter((link) => link.href).map((link) => new URL(link.href, origin)).filter((url) => url.origin === origin).map((url) => url.pathname));
+const restoredAreas = Object.keys(manifest.areas).map((key) => `/placemarks/${key}`);
+for (const route of restoredAreas) {
+  if (!indexable.has(route)) fail(`restored service-area page is missing or not indexable: ${route}.`);
+  if (!homeLinks.has(route)) fail(`homepage city list lacks a direct link to ${route}.`);
+  if (!sitemapUrls.includes(new URL(route, origin).href)) fail(`sitemap omits ${route}.`);
 }
+for (const key of Object.keys(manifest.blogs)) if (!indexable.has(`/blog/${key}`)) fail(`restored article is missing or not indexable: /blog/${key}.`);
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 const sourceSet = new Set();
 for (const rule of config.redirects) {
   if (sourceSet.has(rule.source) || !rule.permanent) fail(`invalid migration rule: ${rule.source}.`);
   sourceSet.add(rule.source);
-  if (rule.destination.startsWith('/') && !rule.destination.startsWith('/api/') && !existsSync(fileFor(rule.destination))) fail(`missing redirect destination: ${rule.destination}.`);
-  if (rule.source.startsWith('/blog/') && rule.source !== '/blog/index.html' && rule.source.endsWith('.html')) fail(`blog migration must use clean sources: ${rule.source}.`);
+  if (rule.destination.startsWith('/') && !rule.destination.startsWith('/api/') && !existsSync(fileFor(rule.destination.split('#')[0]))) fail(`missing redirect destination: ${rule.destination}.`);
 }
-const manifest = JSON.parse(readFileSync(new URL('../src/data/legacy-routes.json', import.meta.url), 'utf8'));
-for (const [key, destination] of Object.entries(manifest.areas)) {
-  for (const suffix of ['', '.html']) if (!config.redirects.some((rule) => rule.source === `/placemarks/${key}${suffix}` && rule.destination === destination)) fail(`missing legacy area mapping: ${key}.`);
-}
-for (const [key, destination] of Object.entries(manifest.blogs)) if (!config.redirects.some((rule) => rule.source === `/blog/${key}` && rule.destination === destination)) fail(`missing legacy blog mapping: ${key}.`);
+for (const [key, rebuilt] of Object.entries(manifest.areas)) if (!config.redirects.some((rule) => rule.source === rebuilt && rule.destination === `/placemarks/${key}`)) fail(`rebuild URL ${rebuilt} does not return to /placemarks/${key}.`);
+for (const [key, rebuilt] of Object.entries(manifest.blogs)) if (!config.redirects.some((rule) => rule.source === rebuilt && rule.destination === `/blog/${key}`)) fail(`rebuild URL ${rebuilt} does not return to /blog/${key}.`);
 for (const file of files.filter((entry) => /\.(css|js)$/.test(entry))) if (statSync(file).size > (file.endsWith('.css') ? 90000 : 60000)) fail(`asset exceeds its size budget: ${relative(root, file)}.`);
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
 validateRobots(robots, { origin, paths: [...indexable] });
 if (!robots.includes('Allow: /') || robots.includes('Disallow: /thank-you')) fail('robots.txt has incorrect crawl controls.');
-console.log(`Validated ${pages.length} HTML pages, ${indexable.size} indexable URLs, ${directorySlugs.size} directly linked city pages, ${Object.keys(manifest.areas).length} historical areas, ${Object.keys(manifest.blogs).length} legacy article topics, metadata, schema, sitemap parity, internal links and fragments, image paths and asset budgets.`);
+console.log(`Validated ${pages.length} HTML pages, ${indexable.size} indexable URLs, ${restoredAreas.length} restored service-area pages, ${Object.keys(manifest.blogs).length} legacy article topics, metadata, schema, sitemap parity, internal links and fragments, image paths and asset budgets.`);
