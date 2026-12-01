@@ -99,7 +99,7 @@ test('every published page has a successful response and a self canonical', asyn
 test('approved imagery and business identity remain intact', async ({ page }) => {
   await page.goto('/');
   const sources = await page.locator('img').evaluateAll((images) => images.map((image) => image.getAttribute('src')));
-  expect(sources.every((src) => src?.startsWith('/images/legacy/') || src?.startsWith('/brand/'))).toBe(true);
+  expect(sources.every((src) => src?.startsWith('/images/legacy/') || src?.startsWith('/images/site/') || src?.startsWith('/brand/'))).toBe(true);
   const schema = await page.locator('script[type="application/ld+json"]').textContent();
   expect(schema).not.toContain('aggregateRating');
   expect(schema).toContain('08:00');

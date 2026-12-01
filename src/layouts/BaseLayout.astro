@@ -15,7 +15,7 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
 }
-const { title, description, path = Astro.url.pathname, noindex = false, schema = [], ogImage = '/images/legacy/merritts-tow-truck.jpg', ogImageAlt = "Merritt's Auto Recycling truck carrying a vehicle" } = Astro.props;
+const { title, description, path = Astro.url.pathname, noindex = false, schema = [], ogImage = '/images/site/og-share.jpg', ogImageAlt = 'A navy rollback tow truck carrying an old red sedan down a tree-lined Minnesota street' } = Astro.props;
 const canonical = new URL(path, business.siteUrl).toString();
 const absoluteImage = new URL(ogImage, business.siteUrl).toString();
 const pageSchemas = Array.isArray(schema) ? schema : [schema];

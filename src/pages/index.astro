@@ -5,9 +5,12 @@ import GoogleReviews from '@/components/GoogleReviews.astro';
 import Icon from '@/components/Icon.astro';
 import LegacyContent from '@/components/LegacyContent.astro';
 import Picture from '@/components/Picture.astro';
+import SiteImage from '@/components/SiteImage.astro';
 import { legacyPage } from '@/data/legacy';
 import { business, homeSeo } from '@/data/site';
 const oldHome = legacyPage('/');
+const areaStart = oldHome.html.indexOf('<h2 id="service-area">');
+const [paydayHtml, areaHtml] = [oldHome.html.slice(0, areaStart), oldHome.html.slice(areaStart)];
 const schema = {
   '@type': 'WebPage', '@id': `${business.siteUrl}/#webpage`, url: `${business.siteUrl}/`,
   name: homeSeo.title, description: homeSeo.description,
@@ -50,6 +53,7 @@ const schema = {
         <h2 id="junkyard-heading">A Brooklyn Center junkyard that comes to you</h2>
         <p class="lede">Merritt’s Auto Recycling has been the junkyard at 3106 68th Ave N in Brooklyn Center since 1988. If you have a junk car to get rid of, you don’t need to tow it anywhere. Call or text, get a cash offer, and we pick it up free, often the same day.</p>
         <p>We buy cars, trucks, vans and SUVs in any condition from Minneapolis, St. Paul and the surrounding suburbs. Merritt’s does not sell used parts and does not take walk-in drop-offs, so please call first.</p>
+        <SiteImage name="home-junkyard" sizes="(min-width: 67rem) 34rem, 100vw" />
       </div>
       <div class="card flow">
         <h3>Selling to a junkyard, the easy way</h3>
@@ -61,7 +65,8 @@ const schema = {
 
   <GoogleReviews />
 
-  <section class="section section--paper" aria-labelledby="home-content"><div class="container"><h2 id="home-content" class="sr-only">Cash for junk cars in the Twin Cities</h2><LegacyContent html={oldHome.html} wide /></div></section>
+  <section class="section section--paper" aria-labelledby="home-content"><div class="container"><h2 id="home-content" class="sr-only">Cash for junk cars in the Twin Cities</h2><div class="payday"><LegacyContent html={paydayHtml} /><SiteImage name="home-payday" sizes="(min-width: 67rem) 36rem, 100vw" /></div><LegacyContent html={areaHtml} wide /></div></section>
   <CtaBand title="Tell us about the car you want to sell" text="Call or text during daily business hours, 8:00 AM–8:00 PM. Start with the vehicle details and pickup city." />
 </BaseLayout>
-<style>.hero-help { color: #fff; font-size: .95rem; max-width: 42rem; margin-top: 1.25rem; }</style>
+<style>.payday { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-bottom: 3rem; } @media (max-width: 56rem) { .payday { grid-template-columns: 1fr; } }
+.hero-help { color: #fff; font-size: .95rem; max-width: 42rem; margin-top: 1.25rem; }</style>
