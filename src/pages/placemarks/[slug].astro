@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from 'astro';
+import LegacyPageView from '@/components/LegacyPageView.astro';
+import { business } from '@/data/site';
+import { placemarks } from '@/data/legacy';
+export const getStaticPaths = (() => placemarks.map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
+const { page } = Astro.props;
+const place = page.name.replace(/, MN$/, '');
+const heading = page.slug === 'minnesota' ? 'Cash for Junk Cars in Minnesota' : `Cash for Junk Cars in ${page.name}`;
+const schema = { '@type': 'Service', '@id': `${business.siteUrl}${page.path}#service`, name: heading, serviceType: 'Junk car buying and free tow-away', description: page.description, url: `${business.siteUrl}${page.path}`, provider: { '@id': `${business.siteUrl}/#business` }, areaServed: { '@type': /County|Minnesota$/.test(place) ? 'AdministrativeArea' : 'City', name: place === 'Minnesota' ? 'Minnesota' : `${place}, Minnesota` } };
+---
+<LegacyPageView page={page} heading={heading} eyebrow={`${page.name} junk car buyer`} crumbs={[{ label: 'Home', href: '/' }, { label: 'Service area', href: '/#service-area' }, { label: page.name }]} schema={schema} ctaTitle={`Sell your junk car in ${place} today`} />

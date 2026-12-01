@@ -1,0 +1,6 @@
+---
+import LegacyPageView from '@/components/LegacyPageView.astro';
+import { legacyPage, headingFromTitle } from '@/data/legacy';
+const page = legacyPage('/blog');
+---
+<LegacyPageView page={page} heading={headingFromTitle(page).replace(/^Blog — /, '')} eyebrow="Merritt’s junk car blog" />

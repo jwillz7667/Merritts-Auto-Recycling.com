@@ -1,0 +1,10 @@
+---
+import ContactForm from '@/components/ContactForm.astro';
+import LegacyPageView from '@/components/LegacyPageView.astro';
+import { legacyPage } from '@/data/legacy';
+const page = legacyPage('/quote-calculator');
+---
+<LegacyPageView page={page} heading="Get a Cash Quote for Your Junk Car" eyebrow="Free, no-obligation offer">
+  <div class="quote-form"><ContactForm offer /></div>
+</LegacyPageView>
+<style>.quote-form { margin-top: 2rem; max-width: 48rem; }</style>

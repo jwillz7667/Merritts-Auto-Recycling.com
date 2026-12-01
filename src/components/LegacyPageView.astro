@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import LegacyContent from '@/components/LegacyContent.astro';
+import PageHero from '@/components/PageHero.astro';
+import { business } from '@/data/site';
+import type { LegacyPage } from '@/data/legacy';
+interface Props {
+  page: LegacyPage;
+  heading: string;
+  eyebrow: string;
+  intro?: string;
+  crumbs?: Array<{ label: string; href?: string }>;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  ctaTitle?: string;
+}
+const { page, heading, eyebrow, intro = page.description, crumbs = [{ label: 'Home', href: '/' }, { label: heading }], schema = [], ctaTitle = 'Get a cash offer for your junk car today' } = Astro.props;
+---
+<BaseLayout title={page.title} description={page.description} path={page.path} schema={schema}>
+  <PageHero eyebrow={eyebrow} title={heading} description={intro} crumbs={crumbs}>
+    <div class="button-row"><a class="button" href={business.phoneUri} data-track="call_click"><Icon name="phone" /> Call {business.phone}</a><a class="button button--outline-light" href={business.textUri} data-track="text_click"><Icon name="message" /> Text {business.textPhone}</a></div>
+  </PageHero>
+  <section class="value-strip" aria-label="Why sell to Merritt’s"><div class="container"><ul><li><strong>Cash on the spot</strong><span>Paid at pickup</span></li><li><strong>Free tow-away</strong><span>When we buy your car</span></li><li><strong>Same-day pickup</strong><span>Often available</span></li><li><strong>Title or no title</strong><span>Running or not</span></li></ul></div></section>
+  <section class="section section--paper"><div class="container"><slot name="before" /><LegacyContent html={page.html} /><slot /></div></section>
+  <CtaBand title={ctaTitle} text="Call or text Brad daily, 8:00 AM–8:00 PM. Cash on the spot and free tow-away when we buy your car." />
+</BaseLayout>
+<style>
+  .value-strip { background: var(--paper); border-bottom: 1px solid var(--line); padding-block: 1.25rem; }
+  .value-strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; }
+  .value-strip li { display: flex; flex-direction: column; }
+  .value-strip span { color: var(--muted); font-size: 0.95rem; }
+</style>
