@@ -4,13 +4,10 @@ import CtaBand from '@/components/CtaBand.astro';
 import GoogleReviews from '@/components/GoogleReviews.astro';
 import Icon from '@/components/Icon.astro';
 import LegacyContent from '@/components/LegacyContent.astro';
-import ServiceAreaMap from '@/components/ServiceAreaMap.astro';
 import Picture from '@/components/Picture.astro';
 import { legacyPage } from '@/data/legacy';
 import { business, homeSeo } from '@/data/site';
 const oldHome = legacyPage('/');
-const splitAt = oldHome.html.indexOf('<ul class="city-list">');
-const [homeIntro, homeRest] = [oldHome.html.slice(0, splitAt), oldHome.html.slice(splitAt)];
 const schema = {
   '@type': 'WebPage', '@id': `${business.siteUrl}/#webpage`, url: `${business.siteUrl}/`,
   name: homeSeo.title, description: homeSeo.description,
@@ -64,7 +61,7 @@ const schema = {
 
   <GoogleReviews />
 
-  <section class="section section--paper" aria-labelledby="home-content"><div class="container"><h2 id="home-content" class="sr-only">Cash for junk cars in the Twin Cities</h2><LegacyContent html={homeIntro} /><ServiceAreaMap /><LegacyContent html={homeRest} wide /></div></section>
+  <section class="section section--paper" aria-labelledby="home-content"><div class="container"><h2 id="home-content" class="sr-only">Cash for junk cars in the Twin Cities</h2><LegacyContent html={oldHome.html} wide /></div></section>
   <CtaBand title="Tell us about the car you want to sell" text="Call or text during daily business hours, 8:00 AM–8:00 PM. Start with the vehicle details and pickup city." />
 </BaseLayout>
 <style>.hero-help { color: #fff; font-size: .95rem; max-width: 42rem; margin-top: 1.25rem; }</style>

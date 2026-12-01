@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { blogPosts, legacyPages, placemarks } from '@/data/legacy';
-import serviceMap from '@/data/service-map.json';
 import { areaServedSchema, business, globalFaqs, homeSeo, publishedRoutes } from '@/data/site';
 
 describe('immutable business information', () => {
@@ -46,14 +45,5 @@ describe('restored pre-August pages', () => {
     expect(content).not.toMatch(/top[- ]dollar|rated #1|5-star|aggregateRating|ratingValue|best price|paid cash on the spot/i);
     expect(content).not.toMatch(/9:00\s*AM\s*-\s*6:00\s*PM/i);
     expect(content).not.toMatch(/Skip to main content/);
-  });
-  it('puts every city page on the service-area map inside the drawing', () => {
-    const cityPages = placemarks.filter((page) => !/County|^Minnesota$/.test(page.name));
-    expect(serviceMap.cities.map((city) => city.slug).sort()).toEqual(cityPages.map((page) => page.slug).sort());
-    for (const city of serviceMap.cities) {
-      expect(city.x, city.slug).toBeGreaterThan(0); expect(city.x, city.slug).toBeLessThan(serviceMap.width);
-      expect(city.y, city.slug).toBeGreaterThan(0); expect(city.y, city.slug).toBeLessThan(serviceMap.height);
-    }
-    expect(serviceMap.counties.filter((county) => county.page).map((county) => county.page).sort()).toEqual(['/placemarks/hennepin-county-mn', '/placemarks/sherburne-county-mn', '/placemarks/wright-county-mn']);
   });
 });
