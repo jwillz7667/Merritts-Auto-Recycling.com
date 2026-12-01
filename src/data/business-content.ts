@@ -23,9 +23,9 @@ export const business = {
 } as const;
 
 export const homeSeo = {
-  title: "Cash for Junk Cars Twin Cities | Same-Day Pickup | Merritt's",
-  heading: 'Cash for junk cars across the Twin Cities',
-  description: "We buy junk cars in Minneapolis, St. Paul & suburbs, running or not, with or without a title. Cash on the spot, free tow-away, same-day pickup.",
+  title: "Junkyard in Brooklyn Center, MN – Cash for Junk Cars | Merritt's",
+  heading: 'Brooklyn Center junkyard paying cash for junk cars',
+  description: "Brooklyn Center junkyard buying junk cars across the Twin Cities since 1988. Cash on the spot, free tow-away, same-day pickup. Running or not, title or not.",
 };
 
 export const primaryNavigation = [
@@ -106,7 +106,7 @@ export const services: Service[] = [
     sections: [
       { heading: 'Tell us what you have', paragraphs: ['Vehicle identity, completeness, and condition help determine the next step. Mention missing engines or transmissions, collision damage, fire or flood exposure, or wheels that do not move.', 'Do not dismantle a car or drain its fluids to prepare for an initial offer. Explain its current condition and let us discuss whether the vehicle and location fit a suitable purchase and removal arrangement.'] },
       { heading: 'What happens after pickup?', paragraphs: ['Vehicles can follow different paths after evaluation. Suitable components may be recovered, and prepared materials may enter recycling streams. Fluids, batteries, tires, and other regulated items require appropriate handling.', 'Our recycling guide links to Minnesota Pollution Control Agency information about automotive salvage. It explains the general process without promising the same outcome for every vehicle.'] },
-      { heading: 'Vehicle buying rather than a parts-shopping trip', paragraphs: ['This website helps owners discuss selling and removing unwanted vehicles. It is not a searchable used-parts inventory. Call before making a visit or arranging a vehicle drop-off.', 'For service-area availability, use the metro directory or call with the exact vehicle location. We explain acceptance, documents, removal terms, and scheduling directly.'] },
+      { heading: 'A junkyard that buys your car, not a parts counter', paragraphs: ['Merritt’s is a Brooklyn Center junkyard and auto recycler that buys junk cars and picks them up. We do not sell used parts, and we do not take walk-in drop-offs. Call or text and we come to you.', 'For service-area availability, use the metro directory or call with the exact vehicle location. We explain acceptance, documents, removal terms, and scheduling directly.'] },
     ],
     faqs: [globalFaqs[0]!, globalFaqs[1]!, globalFaqs[4]!, globalFaqs[6]!],
   },
