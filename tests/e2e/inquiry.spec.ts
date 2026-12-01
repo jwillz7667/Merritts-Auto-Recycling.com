@@ -80,7 +80,7 @@ test('the restored offer page sends vehicle details through the protected contac
     await route.fulfill({ status: 200, json: { ok: true } });
   });
   await page.goto('/quote-calculator');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get a cash offer for your junk car');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get a Cash Quote for Your Junk Car');
   await expect(page.locator('form')).toHaveAttribute('action', '/api/contact');
   await fillInquiry(page);
   await page.getByRole('button', { name: 'Request an offer' }).click();
