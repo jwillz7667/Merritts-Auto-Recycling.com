@@ -61,11 +61,11 @@ The owner supplied 23 AI-generated illustrative images, made from the prompts in
 
 | Images | Where they appear |
 | --- | --- |
-| `home-payday`, `home-junkyard` | Homepage "Make a Bad Day a Payday" and junkyard sections |
+| `home-payday` | Homepage "Make a Bad Day a Payday" section (`home-junkyard` was removed on December 2, 2026: Merritt's is not a junkyard) |
 | `step-1-call` … `step-4-cash` | "How Auto Recycling Works" steps (homepage and city pages) |
 | `city-1` … `city-4` | City page banners, rotating |
 | `blog-*` (10) | One banner per blog article, also used as its article image in structured data |
 | `faq-banner`, `quote-banner` | FAQ, quote and contact pages |
-| `og-share` | Default social sharing image |
+| `og-share` | Default social sharing image and the homepage "We buy your junk car and tow it away" section |
 
 Do not present these images as photographs of a specific Merritt's job, customer, vehicle or location. Use real photographs for Brad, the yard, testimonials and anything else that claims to show Merritt's itself.

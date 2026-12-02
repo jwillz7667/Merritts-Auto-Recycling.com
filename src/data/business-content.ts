@@ -21,7 +21,7 @@ export const business = {
 
 export const homeSeo = {
   title: "Cash for Junk Cars in the Twin Cities, MN — Same-Day Junk Car Pickup | Merritt’s Auto Recycling",
-  heading: 'Brooklyn Center junkyard paying cash for junk cars',
+  heading: 'Cash for junk cars across the Twin Cities',
   description: "Cash for junk cars, trucks, vans, and SUVs across the Twin Cities metro. We tow your junk car away for free, paid in cash on the spot. Family-owned since 1988. Instant quote: 763-533-2775.",
 };
 

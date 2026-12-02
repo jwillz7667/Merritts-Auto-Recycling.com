@@ -5,7 +5,6 @@ const wide = (alt: string): SiteImage => ({ width: 1600, height: 900, alt });
 const card = (alt: string): SiteImage => ({ width: 1200, height: 900, alt });
 export const siteImages = {
   'home-payday': wide('A navy rollback tow truck backing up a snowy driveway toward an old sedan with a flat tire'),
-  'home-junkyard': card('Rows of older cars and trucks lined up on gravel at an auto recycling yard at sunset'),
   'step-1-call': card('A hand holding a phone to photograph a dented old car in a driveway'),
   'step-2-quote': card('Vehicle details being written on a clipboard resting on the hood of an older car'),
   'step-3-pickup': card('A blue sedan being winched onto a navy rollback tow truck on a residential street'),
