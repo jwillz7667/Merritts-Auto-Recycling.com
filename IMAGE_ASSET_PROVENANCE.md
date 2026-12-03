@@ -2,7 +2,7 @@
 
 ## Governing rule
 
-Images come from two sources: photographs retained from the old Merritt's Auto Recycling site (`/images/legacy/`), and owner-supplied illustrative images added December 1, 2026 (`/images/site/`). No web-search, stock or unrelated library image is included.
+Images come from the old Merritt's Auto Recycling site (`/images/legacy/`), owner-supplied illustrative images (`/images/site/`), and owner-supplied business photographs (`/images/business/`). No web-search, stock or unrelated library image is included.
 
 ## Selected files
 
@@ -66,6 +66,10 @@ The owner supplied 23 AI-generated illustrative images, made from the prompts in
 | `city-1` … `city-4` | City page banners, rotating |
 | `blog-*` (10) | One banner per blog article, also used as its article image in structured data |
 | `faq-banner`, `quote-banner` | FAQ, quote and contact pages |
-| `og-share` | Default social sharing image and the homepage "We buy your junk car and tow it away" section |
+| `og-share` | Default social sharing image |
 
 Do not present these images as photographs of a specific Merritt's job, customer, vehicle or location. Use real photographs for Brad, the yard, testimonials and anything else that claims to show Merritt's itself.
+
+## Owner-supplied truck photographs — December 3, 2026
+
+The homepage hero uses `merritts-rollback-tow-truck` from `20261010_090912.jpg`. The vehicle pickup section uses `merritts-loaded-flatbed` from `243708726252699696.jpg`. The output files in `/images/business/` are resized and encoded for the web. The loaded truck photo was cropped to exclude an unrelated car's plate at the bottom of the frame.

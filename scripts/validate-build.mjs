@@ -62,7 +62,8 @@ for (const file of pages) {
   for (const word of forbidden) if (html.includes(word)) fail(`${route} contains forbidden content: ${word}.`);
   for (const image of tags(html, 'img')) {
     if (!image.alt) fail(`${route} has an image without useful alternative text.`);
-    if (!image.src?.startsWith('/images/legacy/') && !image.src?.startsWith('/images/site/') && !image.src?.startsWith('/brand/')) fail(`${route} has an unapproved image source.`);
+    const approvedImageFolders = ['/images/legacy/', '/images/site/', '/images/business/', '/brand/'];
+    if (!approvedImageFolders.some((folder) => image.src?.startsWith(folder))) fail(`${route} has an unapproved image source.`);
     if (!existsSync(join(root, image.src.slice(1)))) fail(`${route} has a missing image.`);
   }
   const destinations = [];
