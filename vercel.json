@@ -54,7 +54,7 @@
     },
     {
       "source": "/service-areas/st-paul",
-      "destination": "/",
+      "destination": "/placemarks/st-paul-mn",
       "permanent": true
     },
     {
@@ -604,7 +604,7 @@
     },
     {
       "source": "/service-areas/saint-paul",
-      "destination": "/",
+      "destination": "/placemarks/st-paul-mn",
       "permanent": true
     },
     {
@@ -970,6 +970,11 @@
     {
       "source": "/testimonials.html",
       "destination": "/testimonials",
+      "permanent": true
+    },
+    {
+      "source": "/placemarks/saint-paul-mn",
+      "destination": "/placemarks/st-paul-mn",
       "permanent": true
     },
     {

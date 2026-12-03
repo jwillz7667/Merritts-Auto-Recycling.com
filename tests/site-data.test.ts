@@ -23,17 +23,18 @@ describe('immutable business information', () => {
 });
 
 describe('restored pre-August pages', () => {
-  it('restores all 70 original pages: 53 service areas, 10 articles and the core pages', () => {
-    expect(legacyPages).toHaveLength(70);
-    expect(placemarks).toHaveLength(53);
+  it('restores all 70 original pages plus the St. Paul page added December 2026', () => {
+    expect(legacyPages).toHaveLength(71);
+    expect(placemarks).toHaveLength(54);
+    expect(placemarks.some((page) => page.slug === 'st-paul-mn')).toBe(true);
     expect(blogPosts).toHaveLength(10);
     expect(new Set(publishedRoutes).size).toBe(publishedRoutes.length);
-    expect(areaServedSchema).toHaveLength(53);
+    expect(areaServedSchema).toHaveLength(54);
     expect(homeSeo.title).toBe(legacyPages.find((page) => page.path === '/')!.title);
   });
   it('keeps distinct titles and descriptions and real content on every page', () => {
-    expect(new Set(legacyPages.map((page) => page.title)).size).toBe(70);
-    expect(new Set(legacyPages.map((page) => page.description)).size).toBe(70);
+    expect(new Set(legacyPages.map((page) => page.title)).size).toBe(71);
+    expect(new Set(legacyPages.map((page) => page.description)).size).toBe(71);
     for (const page of legacyPages) {
       expect(page.description.length, page.path).toBeGreaterThan(70);
       expect(page.html.replace(/<[^>]+>/g, ' ').split(/\s+/).length, page.path).toBeGreaterThan(60);
